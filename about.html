@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Fitline | Kenya's Premier Fashion Store</title>
+  <meta name="description" content="Learn about Fitline — Kenya's premier fashion store bringing top luxury and trending styles to your doorstep. Discover our story and curated collections.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ======================== HEADER ======================== -->
+  <header>
+    <button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle menu">
+      <i class="fas fa-bars"></i>
+    </button>
+    <div class="logo"><h1>Fitline</h1></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="index.html#products">Products</a></li>
+        <li><a href="index.html#offers">Offers</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <div class="auth-trigger-wrap">
+        <button class="auth-trigger" id="auth-trigger" aria-label="Login or Register"><i class="fas fa-user"></i> Account</button>
+      </div>
+      <button class="orders-trigger" id="orders-trigger" aria-label="My Orders & Tracking">
+        <i class="fas fa-box-archive"></i>
+        <span id="orders-count">2</span>
+      </button>
+      <div class="notif-wrapper">
+        <button class="notif-trigger" id="notif-trigger" aria-label="Notifications">
+          <i class="fas fa-bell"></i>
+          <span id="notif-badge">3</span>
+        </button>
+        <div class="notif-dropdown" id="notif-dropdown">
+          <div class="notif-dropdown-header">
+            <h4><i class="fas fa-bell"></i> Notifications</h4>
+            <button id="notif-mark-read">Mark all read</button>
+          </div>
+          <div id="notif-list"></div>
+        </div>
+      </div>
+      <button class="wishlist-trigger" aria-label="Open wishlist">
+        <i class="fas fa-heart"></i>
+        <span id="wishlist-count" style="display:none">0</span>
+      </button>
+      <button class="cart-trigger" aria-label="Open cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cart-count">0</span>
+      </button>
+    </div>
+    <div class="header-search">
+      <div class="search-wrapper">
+        <input type="text" id="header-search" placeholder="Search products..." autocomplete="off">
+        <button class="search-submit" aria-label="Search"><i class="fas fa-search"></i></button>
+      </div>
+      <div class="search-dropdown" id="search-dropdown">
+        <div class="search-dropdown-header">Trending Products</div>
+        <a href="index.html#classic-sneakers" class="search-suggestion">
+          <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=100" alt="Classic Sneakers">
+          <div class="search-suggestion-info">
+            <span class="search-suggestion-name">Classic Sneakers</span>
+            <span class="search-suggestion-price">KSh 4,500</span>
+          </div>
+        </a>
+        <a href="index.html#classic-suit" class="search-suggestion">
+          <img src="https://images.unsplash.com/photo-1586232902955-df204f34b36e?w=100" alt="Classic Suit">
+          <div class="search-suggestion-info">
+            <span class="search-suggestion-name">Classic Suit</span>
+            <span class="search-suggestion-price">KSh 8,200</span>
+          </div>
+        </a>
+        <a href="index.html#summer-dress" class="search-suggestion">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=100" alt="Summer Dress">
+          <div class="search-suggestion-info">
+            <span class="search-suggestion-name">Summer Dress</span>
+            <span class="search-suggestion-price">KSh 3,800</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile nav overlay -->
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+
+  <!-- ======================== PAGE HERO ======================== -->
+  <section class="page-hero">
+    <h1>About Fitline</h1>
+    <p>Kenya's Premier Fashion & Style Store</p>
+  </section>
+
+  <!-- ======================== ABOUT ======================== -->
+  <section class="about">
+    <div class="about-grid">
+      <div class="about-img reveal-on-scroll">
+        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=600" alt="About Fitline — premium fashion">
+      </div>
+      <div class="about-text reveal-on-scroll">
+        <h2>Who We Are</h2>
+        <p>Fitline is Kenya's premier fashion and lifestyle store, created to bring world-class clothing, footwear, and accessories directly to your doorstep. We curate the finest products for individuals who value style, comfort, and authenticity.</p>
+        <p>From sharp classic suits to street-ready sneakers, every item in our catalog is selected with care. We know what the modern Kenyan shopper wants — high quality, trendy designs, seamless ordering, and fast delivery.</p>
+        <p>We believe fashion is more than clothing — it's confidence, identity, and expression. That's why we go beyond selling products and deliver a curated experience.</p>
+        <a href="index.html#products" class="about-btn">Shop Our Collection <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== STATS ======================== -->
+  <section class="stats">
+    <div class="stat-card">
+      <h2 id="stat-products" data-target="500">0+</h2>
+      <p>Products Available</p>
+    </div>
+    <div class="stat-card">
+      <h2 id="stat-customers" data-target="10000">0+</h2>
+      <p>Happy Customers</p>
+    </div>
+    <div class="stat-card">
+      <h2 id="stat-years" data-target="5">0+</h2>
+      <p>Years in Fashion</p>
+    </div>
+    <div class="stat-card">
+      <h2 id="stat-brands" data-target="50">0+</h2>
+      <p>Brands Stocked</p>
+    </div>
+  </section>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-col footer-brand">
+        <div class="footer-logo">Fitline</div>
+        <p class="footer-brand-text">Kenya's Premier Fashion & Style Store. Curated apparel and accessories for the modern lifestyle — quality, comfort, and confidence in every piece.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/fitline.ke" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram">
+            <i class="fab fa-instagram"></i><span class="social-tooltip">Instagram</span>
+          </a>
+          <a href="https://www.tiktok.com/@fitline.ke" target="_blank" rel="noopener" class="footer-social-link" aria-label="TikTok">
+            <i class="fab fa-tiktok"></i><span class="social-tooltip">TikTok</span>
+          </a>
+          <a href="https://www.twitter.com/fitline_ke" target="_blank" rel="noopener" class="footer-social-link" aria-label="Twitter / X">
+            <i class="fab fa-x-twitter"></i><span class="social-tooltip">Twitter / X</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul class="footer-links-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="index.html#products">Products</a></li>
+          <li><a href="index.html#offers">Offers</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact Us</h5>
+        <ul class="footer-contact-list">
+          <li><i class="fas fa-phone"></i> +254 700 000 000</li>
+          <li><i class="fas fa-envelope"></i> support@fitline.co.ke</li>
+          <li><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</li>
+          <li><i class="fas fa-clock"></i> Mon–Sat: 9AM – 6PM EAT</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Stay in Style</h5>
+        <p class="footer-newsletter-text">Get exclusive offers, new arrivals and style tips delivered to your inbox. No spam — only fashion.</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit"><i class="fas fa-paper-plane"></i> Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Fitline. All rights reserved.</p>
+      <p class="footer-made">Made with <i class="fas fa-heart" style="color:#e74c3c;margin:0 3px"></i> in Nairobi, Kenya</p>
+    </div>
+  </footer>
+
+  <!-- ======================== ORDERS & SHIPMENT TRACKING DRAWER ======================== -->
+  <div class="orders-drawer" id="orders-drawer">
+    <div class="orders-header">
+      <h3><i class="fas fa-box-archive" style="color:var(--gold)"></i> My Orders & Tracking</h3>
+      <button class="orders-close" id="orders-close" aria-label="Close orders"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="orders-sub-header">
+      <div class="orders-tabs">
+        <button class="orders-tab-btn active" data-tab="active">Active Orders</button>
+        <button class="orders-tab-btn" data-tab="completed">Completed</button>
+        <button class="orders-tab-btn" data-tab="all">All Orders</button>
+      </div>
+      <div class="orders-search-bar">
+        <input type="text" id="orders-search-input" placeholder="Search order ref e.g. PARAM-928410">
+        <button id="orders-search-btn"><i class="fas fa-search"></i> Track</button>
+      </div>
+    </div>
+    <div id="orders-list-container"></div>
+  </div>
+
+  <!-- ======================== CART DRAWER ======================== -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-cart" style="margin-right:8px"></i> Shopping Cart</h3>
+      <button class="cart-close" id="cart-close" aria-label="Close cart"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty" id="cart-empty">
+        <i class="fas fa-shopping-bag"></i>
+        <p>Your cart is empty</p>
+        <button class="cart-continue" id="cart-continue">Continue Shopping</button>
+      </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none;">
+      <div class="cart-subtotal"><span>Subtotal</span><span id="cart-subtotal">KSh 0</span></div>
+      <p class="cart-note"><i class="fas fa-truck" style="margin-right:4px"></i> Shipping calculated at checkout</p>
+      <button class="cart-checkout" id="cart-checkout">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- ======================== WISHLIST DRAWER ======================== -->
+  <div class="wishlist-drawer" id="wishlist-drawer">
+    <div class="wishlist-header">
+      <h3><i class="fas fa-heart" style="margin-right:8px;color:var(--gold)"></i> Saved Items</h3>
+      <button class="wishlist-close" id="wishlist-close" aria-label="Close wishlist"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="wishlist-items">
+      <div id="wishlist-empty"><i class="far fa-heart"></i><p>No saved items yet</p></div>
+    </div>
+    <div id="wishlist-footer" style="display:none;"><p>Items saved to your wishlist</p></div>
+  </div>
+
+  <!-- ======================== CHECKOUT — 2-STEP WIZARD ======================== -->
+  <div class="checkout-overlay" id="checkout-overlay">
+    <div class="checkout-modal" id="checkout-modal">
+      <div class="checkout-header">
+        <div class="checkout-header-left">
+          <h3><i class="fas fa-lock" style="font-size:12px;margin-right:6px"></i> Secure Checkout</h3>
+          <div class="checkout-progress">
+            <div class="checkout-step-dot active" id="cdot-1">1</div>
+            <div class="checkout-progress-line"></div>
+            <div class="checkout-step-dot" id="cdot-2">2</div>
+          </div>
+        </div>
+        <button class="checkout-close" id="checkout-close" aria-label="Close checkout"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="checkout-body">
+        <div class="checkout-summary">
+          <h4>Order Summary</h4>
+          <div id="checkout-items"></div>
+          <div class="checkout-total"><span>Total</span><span id="checkout-total">KSh 0</span></div>
+        </div>
+        <div class="checkout-right">
+          <div class="checkout-step-panel" id="checkout-panel-1">
+            <h4><i class="fas fa-user"></i> Delivery Details</h4>
+            <div class="form-group">
+              <label for="checkout-name">Full Name <span class="req">*</span></label>
+              <input type="text" id="checkout-name" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+              <label for="checkout-email">Email Address <span class="req">*</span></label>
+              <input type="email" id="checkout-email" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label for="checkout-phone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="checkout-phone" placeholder="07xx xxx xxx">
+            </div>
+            <h4 style="margin-top:18px"><i class="fas fa-map-marker-alt"></i> Delivery Location</h4>
+            <div class="form-group">
+              <label for="checkout-county">County / City <span class="req">*</span></label>
+              <select id="checkout-county"><option value="">Select your county...</option></select>
+            </div>
+            <div class="form-group">
+              <label for="checkout-area">Town / Area <span class="req">*</span></label>
+              <input type="text" id="checkout-area" placeholder="e.g. Westlands, Karen, CBD">
+            </div>
+            <div class="form-group">
+              <label for="checkout-address">Street Address <span class="req">*</span></label>
+              <input type="text" id="checkout-address" placeholder="Street name and building">
+            </div>
+            <div class="form-group">
+              <label for="checkout-landmark">Nearest Landmark <span class="optional">(optional)</span></label>
+              <input type="text" id="checkout-landmark" placeholder="e.g. Near Junction Mall">
+            </div>
+            <h4 style="margin-top:18px"><i class="fas fa-truck"></i> Delivery Method</h4>
+            <div class="form-group">
+              <select id="checkout-delivery">
+                <option value="standard">Standard Delivery — KSh 300 (2–3 days)</option>
+                <option value="express">Express Delivery — KSh 600 (Next day, Nairobi)</option>
+                <option value="pickup">Store Pickup — FREE (Ready in 2 hours)</option>
+              </select>
+            </div>
+            <button type="button" class="checkout-next-btn" id="checkout-next">
+              Continue to Payment <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+          <div class="checkout-step-panel" id="checkout-panel-2" style="display:none">
+            <h4><i class="fas fa-lock"></i> Select Payment Method</h4>
+            <div class="payment-methods-grid">
+              <label class="payment-card" for="pay-delivery">
+                <input type="radio" id="pay-delivery" name="payment-method" value="pay-on-delivery">
+                <div class="payment-card-inner"><i class="fas fa-money-bill-wave"></i><span>Pay on Delivery</span></div>
+              </label>
+              <label class="payment-card" for="pay-mpesa">
+                <input type="radio" id="pay-mpesa" name="payment-method" value="mpesa">
+                <div class="payment-card-inner"><i class="fas fa-mobile-screen"></i><span>M-Pesa</span></div>
+              </label>
+              <label class="payment-card" for="pay-airtel">
+                <input type="radio" id="pay-airtel" name="payment-method" value="airtel">
+                <div class="payment-card-inner"><i class="fas fa-mobile-screen"></i><span>Airtel Money</span></div>
+              </label>
+              <label class="payment-card" for="pay-credit">
+                <input type="radio" id="pay-credit" name="payment-method" value="credit-card">
+                <div class="payment-card-inner"><i class="fas fa-credit-card"></i><span>Credit Card</span></div>
+              </label>
+              <label class="payment-card" for="pay-debit">
+                <input type="radio" id="pay-debit" name="payment-method" value="debit-card">
+                <div class="payment-card-inner"><i class="fas fa-credit-card"></i><span>Debit Card</span></div>
+              </label>
+            </div>
+            <div id="payment-dynamic-fields" style="margin-top:14px">
+              <div class="payment-info-box"><i class="fas fa-arrow-up"></i><div><strong>Select a payment method above</strong><p>Choose how you'd like to pay for your order.</p></div></div>
+            </div>
+            <div class="checkout-step-2-actions">
+              <button type="button" class="checkout-back-btn" id="checkout-back"><i class="fas fa-arrow-left"></i> Back</button>
+              <button type="button" class="checkout-submit" id="checkout-place-order"><i class="fas fa-check"></i> Place Order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== REGISTRATION & LOGIN MODAL ======================== -->
+  <div id="auth-modal">
+    <div id="auth-overlay"></div>
+    <div class="auth-box">
+      <div class="auth-header">
+        <h3><i class="fas fa-user-shield"></i> Welcome to Fitline</h3>
+        <button id="auth-close" aria-label="Close modal"><i class="fas fa-times"></i></button>
+      </div>
+
+      <div class="auth-notice" id="auth-notice" style="display:none;"></div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" data-tab="login"><i class="fas fa-key"></i> Sign In</button>
+        <button class="auth-tab-btn" data-tab="register"><i class="fas fa-user-plus"></i> Register</button>
+      </div>
+
+      <div class="auth-body">
+        <!-- LOGIN FORM -->
+        <form id="auth-form-login">
+          <div class="demo-account-hint">
+            <strong>Demo Account:</strong> amina@example.com / password123
+          </div>
+          <div class="form-group">
+            <label for="login-email">Email Address <span class="req">*</span></label>
+            <input type="email" id="login-email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password <span class="req">*</span></label>
+            <input type="password" id="login-password" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="auth-submit-btn"><i class="fas fa-right-to-bracket"></i> Sign In</button>
+          <p class="auth-switch-text">Don't have an account? <a href="#" id="auth-to-register">Create one now</a></p>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="auth-form-register" style="display:none;">
+          <div class="form-group">
+            <label for="reg-name">Full Name <span class="req">*</span></label>
+            <input type="text" id="reg-name" placeholder="e.g. Amina Mohamed" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email Address <span class="req">*</span></label>
+            <input type="email" id="reg-email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-phone">Phone Number <span class="req">*</span></label>
+            <input type="tel" id="reg-phone" placeholder="07xx xxx xxx" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-county">County / City <span class="req">*</span></label>
+            <select id="reg-county" required>
+              <option value="">Select your county...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password <span class="req">*</span></label>
+            <input type="password" id="reg-password" placeholder="At least 6 characters" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-confirm">Confirm Password <span class="req">*</span></label>
+            <input type="password" id="reg-confirm" placeholder="Re-enter password" required>
+          </div>
+          <button type="submit" class="auth-submit-btn"><i class="fas fa-user-plus"></i> Create Account</button>
+          <p class="auth-switch-text">Already have an account? <a href="#" id="auth-to-login">Sign In</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== TOAST ======================== -->
+  <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toast-message">Done!</span></div>
+
+  <!-- ======================== SOCIAL PROOF ======================== -->
+  <div id="social-proof"></div>
+
+  <!-- ======================== CHATBOT — ASTRA ======================== -->
+  <button class="chatbot-toggle" id="chatbot-toggle" aria-label="Chat with Astra">
+    <i class="fas fa-comments"></i>
+  </button>
+  <div class="chatbot-window" id="chatbot-window">
+    <div class="chatbot-header">
+      <div class="chatbot-avatar"><i class="fas fa-robot"></i></div>
+      <div class="chatbot-info">
+        <h4>Astra</h4>
+        <div class="chatbot-status"><div class="chatbot-status-dot"></div> Fitline Assistant</div>
+      </div>
+      <button id="chatbot-close" aria-label="Close chatbot"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages"></div>
+    <div id="chatbot-quick"></div>
+    <div class="chatbot-input">
+      <input type="text" id="chatbot-input" placeholder="Ask about products, sizes, delivery...">
+      <button id="chatbot-send" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+</body>
+</html>
