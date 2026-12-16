@@ -70,8 +70,8 @@ var PRODUCTS_DATA = [
     id: 'slim-blazer',
     name: "Men's Slim Fit Blazer",
     price: 5400,
-    originalPrice: 7000,
-    discount: '-22%',
+    originalPrice: 5400,
+    discount: '',
     category: "Men's Fashion",
     categorySlug: 'mens-fashion',
     rating: 4.7,
@@ -116,8 +116,8 @@ var PRODUCTS_DATA = [
     id: 'oxford-shirt',
     name: "Men's Denim Oxford Shirt",
     price: 2800,
-    originalPrice: 3800,
-    discount: '-26%',
+    originalPrice: 2800,
+    discount: '',
     category: "Men's Fashion",
     categorySlug: 'mens-fashion',
     rating: 4.6,
@@ -150,8 +150,8 @@ var PRODUCTS_DATA = [
     stockCount: 3,
     express: true,
     flashSale: true,
-    image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400',
-    imageLarge: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600',
+    image: 'https://images.unsplash.com/photo-1589136371962-abcdf83feb57?fm=jpg&fit=crop&w=400',
+    imageLarge: 'https://images.unsplash.com/photo-1589136371962-abcdf83feb57?fm=jpg&fit=crop&w=600',
     vibes: ['weekend-chill', 'night-out'],
     personas: ['bold-statement', 'minimalist'],
     colors: ['#e8d5b7', '#f4a261', '#e76f51'],
@@ -164,8 +164,8 @@ var PRODUCTS_DATA = [
     id: 'evening-gown',
     name: 'Velvet Evening Gown',
     price: 9500,
-    originalPrice: 13000,
-    discount: '-27%',
+    originalPrice: 9500,
+    discount: '',
     category: "Women's Fashion",
     categorySlug: 'womens-fashion',
     rating: 5.0,
@@ -187,15 +187,15 @@ var PRODUCTS_DATA = [
     id: 'denim-jeans',
     name: 'High-Waist Skinny Jeans',
     price: 2900,
-    originalPrice: 4000,
-    discount: '-27%',
+    originalPrice: 2900,
+    discount: '',
     category: "Women's Fashion",
     categorySlug: 'womens-fashion',
     rating: 4.7,
     reviews: 158,
     stockCount: 18,
     express: false,
-    flashSale: true,
+    flashSale: false,
     image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400',
     imageLarge: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600',
     vibes: ['weekend-chill', 'street-ready'],
@@ -210,8 +210,8 @@ var PRODUCTS_DATA = [
     id: 'crop-hoodie',
     name: 'Crop Hoodie & Jogger Set',
     price: 3500,
-    originalPrice: 4800,
-    discount: '-27%',
+    originalPrice: 3500,
+    discount: '',
     category: "Women's Fashion",
     categorySlug: 'womens-fashion',
     rating: 4.8,
@@ -219,8 +219,8 @@ var PRODUCTS_DATA = [
     stockCount: 10,
     express: true,
     flashSale: false,
-    image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400',
-    imageLarge: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600',
+    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400",
+    imageLarge: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400",
     vibes: ['street-ready', 'weekend-chill'],
     personas: ['street-icon', 'bold-statement'],
     colors: ['#e74c3c', '#2c3e50', '#ecf0f1'],
@@ -235,15 +235,15 @@ var PRODUCTS_DATA = [
     id: 'classic-sneakers',
     name: 'Leather Urban Sneakers',
     price: 4500,
-    originalPrice: 6200,
-    discount: '-27%',
+    originalPrice: 4500,
+    discount: '',
     category: 'Footwear',
     categorySlug: 'footwear',
     rating: 4.8,
     reviews: 420,
     stockCount: 20,
     express: true,
-    flashSale: true,
+    flashSale: false,
     image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400',
     imageLarge: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600',
     vibes: ['weekend-chill', 'street-ready'],
@@ -258,8 +258,8 @@ var PRODUCTS_DATA = [
     id: 'italian-shoes',
     name: 'Italian Leather Oxfords',
     price: 7800,
-    originalPrice: 10000,
-    discount: '-22%',
+    originalPrice: 7800,
+    discount: '',
     category: 'Footwear',
     categorySlug: 'footwear',
     rating: 4.9,
@@ -281,15 +281,15 @@ var PRODUCTS_DATA = [
     id: 'stiletto-heels',
     name: 'Ankle-Strap Pumps',
     price: 4200,
-    originalPrice: 5500,
-    discount: '-23%',
+    originalPrice: 4200,
+    discount: '',
     category: 'Footwear',
     categorySlug: 'footwear',
     rating: 4.7,
     reviews: 102,
     stockCount: 8,
     express: true,
-    flashSale: true,
+    flashSale: false,
     image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400',
     imageLarge: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600',
     vibes: ['night-out', 'office-power'],
@@ -329,8 +329,8 @@ var PRODUCTS_DATA = [
     id: 'canvas-backpack',
     name: 'Vintage Urban Backpack',
     price: 3200,
-    originalPrice: 4500,
-    discount: '-28%',
+    originalPrice: 3200,
+    discount: '',
     category: 'Bags & Accessories',
     categorySlug: 'bags-accessories',
     rating: 4.6,
@@ -377,20 +377,20 @@ var PRODUCTS_DATA = [
     id: 'chronograph-watch',
     name: 'Gold Chronograph Watch',
     price: 8900,
-    originalPrice: 12000,
-    discount: '-25%',
+    originalPrice: 8900,
+    discount: '',
     category: 'Watches & Jewelry',
     categorySlug: 'watches-jewelry',
     rating: 4.9,
     reviews: 134,
     stockCount: 3,
     express: true,
-    flashSale: true,
+    flashSale: false,
     image: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=400',
     imageLarge: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=600',
     vibes: ['office-power', 'night-out'],
     personas: ['classic-sophisticate', 'bold-statement'],
-    colors: ['#D4AF37', '#1a1a1a', '# silver'],
+    colors: ['#D4AF37', '#1a1a1a', '#c0c0c0'],
     sizes: ['42mm'],
     description: 'Precision Japanese movement watch in brushed gold stainless steel casing. Water resistant up to 50M.',
     features: ['Japanese Quartz Chronograph', '5ATM water resistance', 'Scratch-resistant sapphire glass', 'Stainless steel link strap'],
@@ -400,8 +400,8 @@ var PRODUCTS_DATA = [
     id: 'gold-pendant',
     name: '18K Gold Plated Pendant',
     price: 3100,
-    originalPrice: 4500,
-    discount: '-31%',
+    originalPrice: 3100,
+    discount: '',
     category: 'Watches & Jewelry',
     categorySlug: 'watches-jewelry',
     rating: 4.8,
@@ -827,7 +827,7 @@ var SAMPLE_ORDERS = [
     deliveryMethod: 'Standard Delivery (KSh 300)',
     total: 13000,
     items: [
-      { id: 'summer-dress', name: "Women's Summer Floral Dress", price: 3800, quantity: 1, image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400' },
+      { id: 'summer-dress', name: "Women's Summer Floral Dress", price: 3800, quantity: 1, image: 'https://images.unsplash.com/photo-1589136371962-abcdf83feb57?fm=jpg&fit=crop&w=400' },
       { id: 'chronograph-watch', name: 'Gold Chronograph Watch', price: 8900, quantity: 1, image: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=400' }
     ]
   }
@@ -1413,11 +1413,12 @@ if (statNumbers.length) {
 }
 function animateCount(el) {
   var target = parseInt(el.getAttribute('data-target'));
+  var suffix = el.hasAttribute('data-suffix') ? el.getAttribute('data-suffix') : '+';
   var count = 0, inc = target / 60;
   var timer = setInterval(function() {
     count += inc;
-    if (count >= target) { el.textContent = target.toLocaleString() + '+'; clearInterval(timer); }
-    else el.textContent = Math.floor(count).toLocaleString() + '+';
+    if (count >= target) { el.textContent = target.toLocaleString() + suffix; clearInterval(timer); }
+    else el.textContent = Math.floor(count).toLocaleString() + suffix;
   }, 16);
 }
 
@@ -1481,7 +1482,7 @@ var PERSONAS = {
   },
   'bold-statement': {
     name: 'The Bold Statement', tagline: 'Loud. Proud. Unapologetically you.',
-    icon: 'fa-fire', accentColor: '#a8616c',
+    icon: 'fa-fire', accentColor: '#c2457a',
     description: 'Fashion is your canvas and you paint boldly. Color, texture, silhouette — all yours to own.',
     products: ['summer-dress', 'stiletto-heels', 'designer-handbag', 'chronograph-watch']
   },
@@ -1777,7 +1778,7 @@ function openQuickView(pid) {
       '<p class="quickview-category">' + product.category + '</p>' +
       '<h2 class="quickview-name">' + product.name + '</h2>' +
       '<div class="qv-rating-row"><span class="stars"><i class="fas fa-star"></i> ' + product.rating + '</span> <span class="qv-reviews">(' + product.reviews + ' reviews)</span></div>' +
-      '<p class="quickview-price">' + formatPrice(product.price) + ' <span class="old-price">' + formatPrice(product.originalPrice) + '</span> <span class="discount-pill">' + product.discount + '</span></p>' +
+      '<p class="quickview-price">' + formatPrice(product.price) + (product.originalPrice > product.price ? ' <span class="old-price">' + formatPrice(product.originalPrice) + '</span> <span class="discount-pill">' + product.discount + '</span>' : '') + '</p>' +
       '<p class="quickview-desc">' + product.description + '</p>' +
       '<div class="quickview-sizes"><h4>Select Size</h4><div class="qv-size-options">' + product.sizes.map(function(s) { return '<span class="qv-size">' + s + '</span>'; }).join('') + '</div></div>' +
       '<div class="quickview-colors"><h4>Select Color</h4><div class="qv-color-options">' + product.colors.map(function(c) { return '<span class="qv-color" style="background:' + c + '"></span>'; }).join('') + '</div></div>' +
@@ -2257,7 +2258,7 @@ function loadProductDetailFromURL() {
   var nameEl = detail.querySelector('.product-detail-info h1');
   if (nameEl) nameEl.textContent = product.name;
   var priceEl = detail.querySelector('.product-price');
-  if (priceEl) priceEl.innerHTML = formatPrice(product.price) + ' <span class="old-price">' + formatPrice(product.originalPrice) + '</span> <span class="discount-pill">' + product.discount + '</span>';
+  if (priceEl) priceEl.innerHTML = formatPrice(product.price) + (product.originalPrice > product.price ? ' <span class="old-price">' + formatPrice(product.originalPrice) + '</span> <span class="discount-pill">' + product.discount + '</span>' : '');
   var descEl = detail.querySelector('.product-description');
   if (descEl) descEl.textContent = product.description;
   var sizeOpts = detail.querySelector('.size-options');
@@ -2405,4 +2406,18 @@ document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('[data-max-discount]').forEach(function(el) { el.textContent = MAX_DISCOUNT; });
   document.querySelectorAll('[data-product-count]').forEach(function(el) { el.textContent = PRODUCT_COUNT; });
   document.querySelectorAll('[data-support-phone]').forEach(function(el) { el.textContent = formatSupportPhone(); });
+});
+
+// Add a catalog product to the cart by its id (used by the Flash Sale buttons)
+function addToCart(id) {
+  var product = getProductById(id);
+  if (product) addToCartItem(product);
+}
+
+// Show the matching input boxes when the shopper picks a payment method
+document.addEventListener('change', function(e) {
+  if (e.target.name !== 'payment-method') return;
+  renderPaymentFields(e.target.value);
+  var fields = document.getElementById('payment-dynamic-fields');
+  if (fields) fields.scrollIntoView({ block: 'nearest' });
 });

@@ -63,25 +63,32 @@
       </div>
       <div class="search-dropdown" id="search-dropdown">
         <div class="search-dropdown-header">Trending Products</div>
-        <a href="index.html#classic-sneakers" class="search-suggestion">
-          <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=100" alt="Classic Sneakers">
+        <a href="product.html?id=classic-suit" class="search-suggestion">
+          <img src="https://images.unsplash.com/photo-1586232902955-df204f34b36e?w=100" alt="Executive Suit">
           <div class="search-suggestion-info">
-            <span class="search-suggestion-name">Classic Sneakers</span>
-            <span class="search-suggestion-price">KSh 4,500</span>
-          </div>
-        </a>
-        <a href="index.html#classic-suit" class="search-suggestion">
-          <img src="https://images.unsplash.com/photo-1586232902955-df204f34b36e?w=100" alt="Classic Suit">
-          <div class="search-suggestion-info">
-            <span class="search-suggestion-name">Classic Suit</span>
+            <span class="search-suggestion-name">Executive Suit</span>
             <span class="search-suggestion-price">KSh 8,200</span>
           </div>
         </a>
-        <a href="index.html#summer-dress" class="search-suggestion">
-          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=100" alt="Summer Dress">
+        <a href="product.html?id=summer-dress" class="search-suggestion">
+          <img src="https://images.unsplash.com/photo-1589136371962-abcdf83feb57?fm=jpg&fit=crop&w=100" alt="Floral Summer Dress">
           <div class="search-suggestion-info">
-            <span class="search-suggestion-name">Summer Dress</span>
+            <span class="search-suggestion-name">Floral Summer Dress</span>
             <span class="search-suggestion-price">KSh 3,800</span>
+          </div>
+        </a>
+        <a href="product.html?id=classic-sneakers" class="search-suggestion">
+          <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=100" alt="Urban Sneakers">
+          <div class="search-suggestion-info">
+            <span class="search-suggestion-name">Urban Sneakers</span>
+            <span class="search-suggestion-price">KSh 4,500</span>
+          </div>
+        </a>
+        <a href="product.html?id=designer-handbag" class="search-suggestion">
+          <img src="https://plus.unsplash.com/premium_photo-1723826753083-2309f7203ab1?w=100" alt="Luxury Tote">
+          <div class="search-suggestion-info">
+            <span class="search-suggestion-name">Luxury Leather Tote</span>
+            <span class="search-suggestion-price">KSh 12,000</span>
           </div>
         </a>
       </div>
@@ -105,9 +112,9 @@
       </div>
       <div class="about-text reveal-on-scroll">
         <h2>Who We Are</h2>
-        <p>Fitline is Kenya's premier fashion and lifestyle store, created to bring world-class clothing, footwear, and accessories directly to your doorstep. We curate the finest products for individuals who value style, comfort, and authenticity.</p>
-        <p>From sharp classic suits to street-ready sneakers, every item in our catalog is selected with care. We know what the modern Kenyan shopper wants — high quality, trendy designs, seamless ordering, and fast delivery.</p>
-        <p>We believe fashion is more than clothing — it's confidence, identity, and expression. That's why we go beyond selling products and deliver a curated experience.</p>
+        <p>Fitline is a Kenyan fashion store for people who like to look put together without spending a whole day shopping. We bring clothing, shoes, bags, watches and jewelry into one place, so you can build a full outfit in a single visit.</p>
+        <p>Our range runs from tailored suits and evening gowns to everyday tees, denim and sneakers. Whether you are dressing for the office, a weekend out or a night to remember, you will find something that fits the moment.</p>
+        <p>We believe good style should feel like you. Browse by category or mood, take our Style DNA quiz, or let the outfit builder suggest a look that suits your budget.</p>
         <a href="index.html#products" class="about-btn">Shop Our Collection <i class="fas fa-arrow-right"></i></a>
       </div>
     </div>
@@ -116,7 +123,7 @@
   <!-- ======================== STATS ======================== -->
   <section class="stats">
     <div class="stat-card">
-      <h2 id="stat-products" data-target="500">0+</h2>
+      <h2 id="stat-products" data-target="16" data-suffix="">0</h2>
       <p>Products Available</p>
     </div>
     <div class="stat-card">
@@ -180,7 +187,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2025 Fitline. All rights reserved.</p>
+      <p>&copy; 2026 Fitline. All rights reserved.</p>
       <p class="footer-made">Made with <i class="fas fa-heart" style="color:var(--gold);margin:0 3px"></i> in Nairobi, Kenya</p>
     </div>
   </footer>
@@ -304,6 +311,7 @@
           </div>
           <div class="checkout-step-panel" id="checkout-panel-2" style="display:none">
             <h4><i class="fas fa-lock"></i> Select Payment Method</h4>
+            <p class="demo-note">Demo only: no real payment is taken. Do not enter real card details.</p>
             <div class="payment-methods-grid">
               <label class="payment-card" for="pay-delivery">
                 <input type="radio" id="pay-delivery" name="payment-method" value="pay-on-delivery">
@@ -375,6 +383,7 @@
 
         <!-- REGISTER FORM -->
         <form id="auth-form-register" style="display:none;">
+          <p class="demo-account-hint">Demo only: your details stay in this browser. Do not use a real password.</p>
           <div class="form-group">
             <label for="reg-name">Full Name <span class="req">*</span></label>
             <input type="text" id="reg-name" placeholder="e.g. Amina Mohamed" required>

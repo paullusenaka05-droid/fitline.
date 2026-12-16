@@ -7,7 +7,7 @@
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 
 :root {
-  --rose: #a8616c;
+  --rose: #c2457a;
   --slate: #5b6b7a;
   --gold: #e0c080;
   --gold-dark: #c9a84c;
@@ -1184,3 +1184,31 @@ footer { background: var(--dark); }
 /* Footer social icons */
 .footer-social-link { color: var(--gold); border: 1px solid var(--gold); }
 .footer-social-link:hover { background: var(--gold); color: var(--dark); }
+
+.demo-note { font-size: 12px; color: var(--gray-600); margin-bottom: 10px; }
+
+/* Keep the mobile menu full height after scrolling (backdrop-filter traps fixed children) */
+@media (max-width: 1024px) {
+  header.scrolled { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* Search on phones: second row of the header */
+@media (max-width: 768px) {
+  :root { --header-h: 112px; }
+  header { height: var(--header-h); flex-wrap: wrap; align-content: center; row-gap: 8px; }
+  .header-search { display: block; }
+  .search-wrapper input { min-width: 0; }
+  .search-dropdown { width: 100%; }
+}
+@media (max-width: 480px) {
+  header { padding: 0 12px; column-gap: 6px; }
+  .logo h1 { font-size: 16px; letter-spacing: 1px; }
+  .nav-actions { gap: 5px; }
+  .cart-trigger, .wishlist-trigger, .notif-trigger, .orders-trigger { width: 33px; height: 33px; }
+  .auth-trigger { font-size: 0; padding: 8px 10px; }
+  .auth-trigger i { font-size: 14px; }
+  .user-display-name { display: none; }
+}
+
+/* Express badge moves up when there is no discount badge */
+.express-badge:first-child { top: 10px; }
