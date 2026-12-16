@@ -2,10 +2,21 @@
 //  Fitline — script.js  |  Kenya's Premier Fashion & Style Store
 // ============================================================
 
-// ===== CENTRAL PRODUCT CATALOG (16 JUMIA-STYLE PRODUCTS) =====
+// ===== SUPPORT CONTACT — change the number here and it updates the chatbot and every page footer =====
+var SUPPORT_WHATSAPP = '254700000000'; // international format, digits only (no "+" or spaces). PLACEHOLDER: replace with your real support number
+var SUPPORT_EMAIL = 'support@fitline.co.ke';
+function formatSupportPhone() {
+  var n = SUPPORT_WHATSAPP;
+  return '+' + n.slice(0, 3) + ' ' + n.slice(3, 6) + ' ' + n.slice(6, 9) + ' ' + n.slice(9);
+}
+function supportWhatsAppLink(message) {
+  return 'https://wa.me/' + SUPPORT_WHATSAPP + '?text=' + encodeURIComponent(message || 'Hi Fitline, I need some help.');
+}
+
+// ===== CENTRAL PRODUCT CATALOG (SHOP + OUTFIT-BUILDER PRODUCTS) =====
 var PRODUCTS_DATA = [
   {
-    id: 'mens-chinos', name: "Men's Chinos", price: 2200, originalPrice: 2200, discount: '',
+    id: 'mens-chinos', outfitOnly: true, name: "Men's Chinos", price: 2200, originalPrice: 2200, discount: '',
     category: "Men's Fashion", categorySlug: 'mens-fashion', rating: 4.5, reviews: 0, stockCount: 10,
     express: false, flashSale: false,
     image: "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27%23333%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27210%27%20fill%3D%27%23e0c080%27%20font-size%3D%2740%27%20text-anchor%3D%27middle%27%3EChinos%3C/text%3E%3C/svg%3E", imageLarge: "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27%23333%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27210%27%20fill%3D%27%23e0c080%27%20font-size%3D%2740%27%20text-anchor%3D%27middle%27%3EChinos%3C/text%3E%3C/svg%3E",
@@ -14,7 +25,7 @@ var PRODUCTS_DATA = [
     features: ['Comfortable fit'], outfitRole: 'bottom'
   },
   {
-    id: 'mens-jeans', name: "Men's Straight Jeans", price: 2600, originalPrice: 2600, discount: '',
+    id: 'mens-jeans', outfitOnly: true, name: "Men's Straight Jeans", price: 2600, originalPrice: 2600, discount: '',
     category: "Men's Fashion", categorySlug: 'mens-fashion', rating: 4.5, reviews: 0, stockCount: 10,
     express: false, flashSale: false,
     image: "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27%23333%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27210%27%20fill%3D%27%23e0c080%27%20font-size%3D%2740%27%20text-anchor%3D%27middle%27%3EJeans%3C/text%3E%3C/svg%3E", imageLarge: "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27%23333%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27210%27%20fill%3D%27%23e0c080%27%20font-size%3D%2740%27%20text-anchor%3D%27middle%27%3EJeans%3C/text%3E%3C/svg%3E",
@@ -23,7 +34,7 @@ var PRODUCTS_DATA = [
     features: ['Comfortable fit'], outfitRole: 'bottom'
   },
   {
-    id: 'womens-blouse', name: "Women's Blouse", price: 1800, originalPrice: 1800, discount: '',
+    id: 'womens-blouse', outfitOnly: true, name: "Women's Blouse", price: 1800, originalPrice: 1800, discount: '',
     category: "Women's Fashion", categorySlug: 'womens-fashion', rating: 4.5, reviews: 0, stockCount: 10,
     express: false, flashSale: false,
     image: "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27%23333%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27210%27%20fill%3D%27%23e0c080%27%20font-size%3D%2740%27%20text-anchor%3D%27middle%27%3EBlouse%3C/text%3E%3C/svg%3E", imageLarge: "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27%23333%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27210%27%20fill%3D%27%23e0c080%27%20font-size%3D%2740%27%20text-anchor%3D%27middle%27%3EBlouse%3C/text%3E%3C/svg%3E",
@@ -410,6 +421,15 @@ var PRODUCTS_DATA = [
   }
 ];
 
+// Products shoppers browse in the shop. The outfit-builder basics (chinos, jeans, blouse) are not listed as shop cards.
+function getShopProducts() { return PRODUCTS_DATA.filter(function(p) { return !p.outfitOnly; }); }
+var PRODUCT_COUNT = getShopProducts().length;
+// Biggest discount actually shown on a product label (e.g. "-31%"). Every "up to X% off" message uses this one number.
+var MAX_DISCOUNT = getShopProducts().reduce(function(max, p) {
+  var n = parseInt(String(p.discount).replace(/\D/g, ''), 10) || 0;
+  return Math.max(max, n);
+}, 0);
+
 function getProductById(id) {
   return PRODUCTS_DATA.find(function(p) { return p.id === id; }) || null;
 }
@@ -511,6 +531,8 @@ var cart = [];
 function loadCart() {
   try { var s = localStorage.getItem('fitline-cart'); if (s) cart = JSON.parse(s); } catch (e) { cart = []; }
 }
+// Save the cart, then redraw the count and the cart list
+function refreshCart() { saveCart(); updateCartCount(); renderCart(); }
 function saveCart() { try { localStorage.setItem('fitline-cart', JSON.stringify(cart)); } catch (e) {} }
 function getCartCount() { return cart.reduce(function(s, i) { return s + i.quantity; }, 0); }
 function getCartSubtotal() { return cart.reduce(function(s, i) { return s + (i.price * i.quantity); }, 0); }
@@ -520,12 +542,12 @@ function addToCartItem(product) {
   var ex = findCartItem(product.id);
   if (ex) { ex.quantity += 1; }
   else { cart.push({ id: product.id, name: product.name, price: product.price, image: product.image, quantity: 1 }); }
-  saveCart(); updateCartCount(); renderCart();
+  refreshCart();
 }
 
 function removeFromCart(id) {
   cart = cart.filter(function(i) { return i.id !== id; });
-  saveCart(); updateCartCount(); renderCart();
+  refreshCart();
 }
 
 function updateCartItemQuantity(id, delta) {
@@ -533,10 +555,10 @@ function updateCartItemQuantity(id, delta) {
   if (!item) return;
   item.quantity += delta;
   if (item.quantity <= 0) { removeFromCart(id); return; }
-  saveCart(); updateCartCount(); renderCart();
+  refreshCart();
 }
 
-function clearCart() { cart = []; saveCart(); updateCartCount(); renderCart(); }
+function clearCart() { cart = []; refreshCart(); }
 function updateCartCount() {
   document.querySelectorAll('#cart-count').forEach(function(b) { b.textContent = getCartCount(); });
 }
@@ -770,7 +792,7 @@ var orders = [];
 
 var SAMPLE_ORDERS = [
   {
-    id: 'PARAM-928410',
+    id: 'FIT-928410',
     date: 'Today, 2:15 PM',
     status: 'Out for Delivery',
     statusStep: 3, // 1: Placed, 2: Processing, 3: Out for Delivery, 4: Delivered
@@ -790,7 +812,7 @@ var SAMPLE_ORDERS = [
     ]
   },
   {
-    id: 'PARAM-481902',
+    id: 'FIT-481902',
     date: '27 Jul 2026, 11:30 AM',
     status: 'Delivered',
     statusStep: 4,
@@ -814,7 +836,10 @@ var SAMPLE_ORDERS = [
 function loadOrders() {
   try {
     var s = localStorage.getItem('fitline-orders');
-    if (s) { orders = JSON.parse(s); }
+    if (s) {
+      orders = JSON.parse(s);
+      orders.forEach(function(o) { if (o.id && o.id.indexOf('PARAM-') === 0) o.id = 'FIT-' + o.id.slice(6); });
+    }
     else { orders = SAMPLE_ORDERS.slice(); saveOrders(); }
   } catch (e) { orders = SAMPLE_ORDERS.slice(); }
   updateOrdersCount();
@@ -935,14 +960,6 @@ function openOrdersDrawer(tab) {
     activeOrdersTab = tab || 'active';
     updateOrdersTabUI(activeOrdersTab);
     renderOrdersDrawer(activeOrdersTab);
-  }
-}
-
-function closeOrdersDrawer() {
-  if (ordersDrawer) {
-    ordersDrawer.classList.remove('active');
-    if (cartOverlay) cartOverlay.classList.remove('active');
-    document.body.style.overflow = '';
   }
 }
 
@@ -1144,7 +1161,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (errors.length) { showToast(errors[0]); return; }
     var methodRadio = document.querySelector('input[name="payment-method"]:checked');
     var methodName = methodRadio ? methodRadio.value.replace(/-/g,' ') : 'pay on delivery';
-    var orderRef = 'PARAM-' + Date.now().toString().slice(-6);
+    var orderRef = 'FIT-' + Date.now().toString().slice(-6);
 
     // Create order record
     var name = (document.getElementById('checkout-name') || {}).value || 'Customer';
@@ -1185,42 +1202,6 @@ document.addEventListener('DOMContentLoaded', function() {
     setTimeout(function() { openOrdersDrawer('active'); }, 1200);
   });
 });
-
-// ============================================================
-//  FLASH SALE COUNTDOWN TIMER
-// ============================================================
-var flashTimerInterval = null;
-function initFlashSaleTimer() {
-  var timerEl = document.getElementById('flash-timer');
-  if (!timerEl) return;
-
-  var totalSeconds = 16338; // 04h 32m 18s initial countdown
-
-  if (flashTimerInterval) clearInterval(flashTimerInterval);
-
-  function updateTimer() {
-    if (totalSeconds <= 0) {
-      totalSeconds = 86400;
-    } else {
-      totalSeconds--;
-    }
-
-    var hours = Math.floor(totalSeconds / 3600);
-    var mins = Math.floor((totalSeconds % 3600) / 60);
-    var secs = totalSeconds % 60;
-
-    var hStr = (hours < 10 ? '0' : '') + hours + 'h';
-    var mStr = (mins < 10 ? '0' : '') + mins + 'm';
-    var sStr = (secs < 10 ? '0' : '') + secs + 's';
-
-    timerEl.innerHTML = '<span class="timer-box">' + hStr + '</span> : ' +
-      '<span class="timer-box">' + mStr + '</span> : ' +
-      '<span class="timer-box">' + sStr + '</span>';
-  }
-
-  updateTimer();
-  flashTimerInterval = setInterval(updateTimer, 1000);
-}
 
 // ============================================================
 //  FLASH SALE SLIDER & SPECIAL OFFERS INTERACTIVITY
@@ -1286,7 +1267,7 @@ document.addEventListener('DOMContentLoaded', function() {
         var fs = document.querySelector('.flash-sale-container');
         if (fs) {
           fs.scrollIntoView({ behavior: 'smooth' });
-          showToast('⚡ Flash Sale Deals: Up to 35% OFF!');
+          showToast('Flash Sale Deals: Up to ' + MAX_DISCOUNT + '% OFF!');
         }
       } else if (offerId === 'arrivals') {
         var prodSec = document.getElementById('products');
@@ -1295,7 +1276,7 @@ document.addEventListener('DOMContentLoaded', function() {
           // Reset category to All
           var allTab = document.querySelector('.category-tab[data-category="all"]');
           if (allTab) allTab.click();
-          showToast('🔥 Showing 16 New Fashion Arrivals!');
+          showToast('🔥 Showing ' + PRODUCT_COUNT + ' New Fashion Arrivals!');
         }
       } else if (offerId === 'member') {
         var footer = document.querySelector('footer');
@@ -1500,7 +1481,7 @@ var PERSONAS = {
   },
   'bold-statement': {
     name: 'The Bold Statement', tagline: 'Loud. Proud. Unapologetically you.',
-    icon: 'fa-fire', accentColor: '#ef4444',
+    icon: 'fa-fire', accentColor: '#a8616c',
     description: 'Fashion is your canvas and you paint boldly. Color, texture, silhouette — all yours to own.',
     products: ['summer-dress', 'stiletto-heels', 'designer-handbag', 'chronograph-watch']
   },
@@ -1564,7 +1545,7 @@ function showQuizResult() {
   Object.values(quizAnswers).forEach(function(v) { if (counts[v] !== undefined) counts[v]++; });
   var top = Object.keys(counts).reduce(function(a, b) { return counts[a] >= counts[b] ? a : b; });
   var persona = PERSONAS[top];
-  try { localStorage.setItem('kilistyle-persona', top); } catch(e) {}
+  try { localStorage.setItem('fitline-persona', top); } catch(e) {}
   if (!quizContainer || !quizResult) return;
   quizContainer.style.display = 'none';
   quizResult.style.display = 'block';
@@ -1604,7 +1585,7 @@ function applyPersonaBanner(key) {
 }
 
 function loadSavedPersona() {
-  try { var s = localStorage.getItem('kilistyle-persona'); if (s && PERSONAS[s]) applyPersonaBanner(s); } catch(e) {}
+  try { var s = localStorage.getItem('fitline-persona'); if (s && PERSONAS[s]) applyPersonaBanner(s); } catch(e) {}
 }
 
 var quizTrigger = document.getElementById('quiz-trigger');
@@ -1652,27 +1633,6 @@ document.querySelectorAll('.vibe-chip').forEach(function(chip) {
     filterProducts();
   });
 });
-
-// ============================================================
-//  FLASH SALE COUNTDOWN TIMER
-// ============================================================
-function initFlashSaleTimer() {
-  var timerEl = document.getElementById('flash-timer');
-  if (!timerEl) return;
-  var endTime = new Date().getTime() + (4 * 3600 * 1000) + (32 * 60 * 1000) + (18 * 1000);
-  setInterval(function() {
-    var now = new Date().getTime();
-    var distance = endTime - now;
-    if (distance < 0) distance = 0;
-    var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-    function pad(n) { return n < 10 ? '0' + n : n; }
-    timerEl.innerHTML = '<span class="timer-box">' + pad(hours) + 'h</span> : ' +
-      '<span class="timer-box">' + pad(minutes) + 'm</span> : ' +
-      '<span class="timer-box">' + pad(seconds) + 's</span>';
-  }, 1000);
-}
 
 // ============================================================
 //  OUTFIT BUILDER
@@ -1854,8 +1814,8 @@ document.querySelectorAll('.quick-view-btn').forEach(function(btn) {
 // ============================================================
 var wishlist = [];
 
-function loadWishlist() { try { var s = localStorage.getItem('kilistyle-wishlist'); if (s) wishlist = JSON.parse(s); } catch(e) { wishlist = []; } }
-function saveWishlist() { try { localStorage.setItem('kilistyle-wishlist', JSON.stringify(wishlist)); } catch(e) {} }
+function loadWishlist() { try { var s = localStorage.getItem('fitline-wishlist'); if (s) wishlist = JSON.parse(s); } catch(e) { wishlist = []; } }
+function saveWishlist() { try { localStorage.setItem('fitline-wishlist', JSON.stringify(wishlist)); } catch(e) {} }
 function isWishlisted(id) { return wishlist.some(function(i) { return i.id === id; }); }
 
 function toggleWishlist(pid) {
@@ -1941,42 +1901,11 @@ if (wishlistDrawer) {
 }
 
 // ============================================================
-//  SOCIAL PROOF TICKER
-// ============================================================
-var SP_EVENTS = [
-  { name: 'Amara', city: 'Nairobi', product: 'Leather Urban Sneakers', action: 'just ordered' },
-  { name: 'Wanjiku', city: 'Westlands', product: 'Luxury Leather Tote', action: 'just added to cart' },
-  { name: 'Baraka', city: 'Mombasa', product: "Men's Executive Suit", action: 'just purchased' },
-  { name: 'Zawadi', city: 'Nairobi', product: "Women's Summer Floral Dress", action: 'just ordered' },
-  { name: 'Kofi', city: 'Kisumu', product: 'Premium Cotton T-Shirt', action: 'just added to cart' },
-  { name: 'Imani', city: 'Karen', product: 'Gold Chronograph Watch', action: 'just purchased' },
-  { name: 'Jomo', city: 'Nairobi', product: 'Italian Leather Oxfords', action: 'just ordered' },
-  { name: 'Aisha', city: 'Eastleigh', product: 'Velvet Evening Gown', action: 'just saved to wishlist' },
-  { name: 'Kamau', city: 'Nakuru', product: "Men's Slim Fit Blazer", action: 'just purchased' },
-  { name: 'Neema', city: 'Nairobi', product: 'Ankle-Strap Pumps', action: 'just added to cart' },
-  { name: 'Odhiambo', city: 'Kisumu', product: 'UV400 Polarized Sunglasses', action: 'just ordered' },
-  { name: 'Fatuma', city: 'Mombasa', product: 'Crop Hoodie & Jogger Set', action: 'just purchased' }
-];
-var spEl = document.getElementById('social-proof'), spIdx = 0, spInterval;
-
-function showNextSP() {
-  if (!spEl) return;
-  var ev = SP_EVENTS[spIdx++ % SP_EVENTS.length];
-  var mins = Math.floor(Math.random() * 8) + 1;
-  spEl.innerHTML = '<div class="sp-inner"><div class="sp-avatar">' + ev.name.charAt(0) + '</div>' +
-    '<div class="sp-text"><strong>' + ev.name + '</strong> from ' + ev.city + '<br><span>' + ev.action + ' <em>' + ev.product + '</em> &bull; ' + mins + 'm ago</span></div>' +
-    '<button class="sp-close" onclick="this.closest(\'#social-proof\').style.display=\'none\'">&times;</button></div>';
-  spEl.classList.remove('sp-hidden'); spEl.classList.add('sp-visible');
-  setTimeout(function() { spEl.classList.remove('sp-visible'); spEl.classList.add('sp-hidden'); }, 4200);
-}
-if (spEl) { setTimeout(function() { showNextSP(); spInterval = setInterval(showNextSP, 9000); }, 3500); }
-
-// ============================================================
 //  NOTIFICATION BELL
 // ============================================================
 var DEFAULT_NOTIFICATIONS = [
-  { id: 1, icon: 'fa-tag', text: 'Flash Sale is live — up to 35% off across top brands!', time: '2h ago' },
-  { id: 2, icon: 'fa-box-open', text: '16 New Arrivals added in Men, Women & Footwear', time: '1d ago' },
+  { id: 1, icon: 'fa-tag', text: 'Flash Sale is live — up to ' + MAX_DISCOUNT + '% off across top brands!', time: '2h ago' },
+  { id: 2, icon: 'fa-box-open', text: PRODUCT_COUNT + ' New Arrivals added in Men, Women & Footwear', time: '1d ago' },
   { id: 3, icon: 'fa-gift', text: 'New Member Deal: Get 20% off your first Fitline order', time: '2d ago' }
 ];
 var notifRead = [];
@@ -2060,8 +1989,8 @@ function toggleChatbot() {
   if (chatbotOpen && !chatbotInitialized) {
     chatbotInitialized = true;
     setTimeout(function() {
-      addBotMessage("Hi! I'm <strong>Astra</strong>, your Fitline Assistant. I can help you with product info, sizing, delivery, and payment options. What would you like to know?",
-        ['Browse Categories', 'Check Prices', 'Delivery Info', 'Payment Methods']);
+      addBotMessage("Hi! I'm <strong>Astra</strong>, your Fitline Assistant. I can help with product info, prices, delivery, payments and order tracking, or connect you to a real person. What would you like to know?",
+        CHAT_MAIN_ACTIONS);
     }, 400);
   }
 }
@@ -2099,7 +2028,7 @@ function addUserMessage(text) {
   if (chatbotQuickEl) chatbotQuickEl.innerHTML = '';
   var msg = document.createElement('div');
   msg.className = 'chat-msg user';
-  msg.innerHTML = '<div class="chat-bubble">' + text + '</div>';
+  msg.innerHTML = '<div class="chat-bubble">' + escapeHtml(text) + '</div>';
   chatbotMsgs.appendChild(msg);
   chatbotMsgs.scrollTop = chatbotMsgs.scrollHeight;
 }
@@ -2114,69 +2043,177 @@ function handleChatInput() {
   addBotMessage(response.text, response.quickActions);
 }
 
+// Maps each quick-action button label to the question it stands for
+var CHAT_ACTION_QUERIES = {
+  'Browse Categories': 'categories',
+  'Check Prices': 'prices',
+  'Delivery Info': 'delivery',
+  'Payment Methods': 'payment methods',
+  'Contact Us': 'contact',
+  'Talk to a Person': 'talk to a person',
+  'Track My Order': 'track my order'
+};
+var CHAT_MAIN_ACTIONS = ['Browse Categories', 'Check Prices', 'Track My Order', 'Delivery Info', 'Payment Methods', 'Talk to a Person'];
+
 function handleQuickAction(action) {
   addUserMessage(action);
-  if (action === 'Browse Categories') {
-    addBotMessage('Explore our 5 main departments:<br><ul style="margin:8px 0;padding-left:16px">' +
-      '<li>👔 <strong>Men\'s Fashion:</strong> Suits, Blazers, T-Shirts, Oxford Shirts</li>' +
-      '<li>👗 <strong>Women\'s Fashion:</strong> Floral Dresses, Evening Gowns, Jeans, Jogger Sets</li>' +
-      '<li>👟 <strong>Footwear:</strong> Leather Sneakers, Italian Oxfords, Stiletto Pumps</li>' +
-      '<li>👜 <strong>Bags &amp; Accessories:</strong> Totes, Canvas Backpacks, Polarized Sunglasses</li>' +
-      '<li>⌚ <strong>Watches &amp; Jewelry:</strong> Gold Chronographs, 18K Gold Pendants</li></ul>', ['Check Prices', 'Delivery Info']);
-  } else if (action === 'Check Prices') {
-    var r = getBotResponse('prices'); addBotMessage(r.text, r.quickActions);
-  } else if (action === 'Delivery Info') {
-    var r = getBotResponse('delivery'); addBotMessage(r.text, r.quickActions);
-  } else if (action === 'Payment Methods') {
-    var r = getBotResponse('payment methods'); addBotMessage(r.text, r.quickActions);
-  } else if (action === 'Contact Us') {
-    var r = getBotResponse('contact'); addBotMessage(r.text, r.quickActions);
-  } else {
-    var r = getBotResponse(action); addBotMessage(r.text, r.quickActions);
+  if (action === 'Open My Orders') {
+    chatbotOpen = false;
+    if (chatbotWindow) chatbotWindow.classList.remove('active');
+    openOrdersDrawer('active');
+    return;
   }
+  var r = getBotResponse(CHAT_ACTION_QUERIES[action] || action);
+  addBotMessage(r.text, r.quickActions);
+}
+
+// ---- Astra helpers: every product name and price below is read from PRODUCTS_DATA ----
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+var CHAT_CATEGORY_INFO = {
+  'watches-jewelry':  { emoji: '⌚', pattern: /watch|jewel|necklace|pendant/ },
+  'bags-accessories': { emoji: '👜', pattern: /\bbags?\b|tote|backpack|sunglass|accessor/ },
+  'footwear':         { emoji: '👟', pattern: /sneaker|shoe|footwear|oxfords?(?! shirt)|heel|pump|kick/ },
+  'womens-fashion':   { emoji: '👗', pattern: /women|woman|ladies|\bdress|gown|blouse|hoodie|skinny/ },
+  'mens-fashion':     { emoji: '👔', pattern: /\bmen\b|\bmens\b|men's|suit|blazer|t-?shirt|oxford shirt|chino/ }
+};
+
+function chatProductLine(p) {
+  var line = '<li><strong>' + escapeHtml(p.name) + ':</strong> ' + formatPrice(p.price);
+  if (p.originalPrice > p.price) {
+    line += ' <span style="text-decoration:line-through;color:#888">' + formatPrice(p.originalPrice) + '</span> (' + escapeHtml(p.discount) + ')';
+  }
+  return line + '</li>';
+}
+
+function chatMaxDiscount() { return MAX_DISCOUNT; }
+
+function chatCatalogCategories() {
+  var cats = [], seen = {};
+  getShopProducts().forEach(function(p) {
+    if (!seen[p.categorySlug]) { seen[p.categorySlug] = true; cats.push({ slug: p.categorySlug, name: p.category }); }
+  });
+  return cats;
+}
+
+function chatPersonResponse() {
+  return {
+    text: 'Our customer support team is happy to help. Tap below to chat with a real person on WhatsApp.<br><br>' +
+      '<a class="chat-wa-btn" href="' + supportWhatsAppLink('Hi Fitline, I need some help.') + '" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a><br><br>' +
+      'Prefer email? <strong>' + SUPPORT_EMAIL + '</strong>',
+    quickActions: ['Track My Order', 'Delivery Info']
+  };
+}
+
+function chatOrderResponse(ref) {
+  var list = (typeof orders !== 'undefined' && orders) ? orders : [];
+  var order = list.find(function(o) { return String(o.id).toUpperCase() === ref; });
+  if (!order) {
+    return {
+      text: "I couldn't find an order with reference <strong>" + escapeHtml(ref) + "</strong> on this device. Please check the reference (it looks like FIT-928410), or reach our support team and they will look it up for you.",
+      quickActions: ['Open My Orders', 'Talk to a Person']
+    };
+  }
+  var items = (order.items || []).map(function(i) { return escapeHtml(i.name) + ' x' + i.quantity; }).join(', ');
+  var where = [order.area, order.county].filter(Boolean).map(escapeHtml).join(', ');
+  return {
+    text: '<strong>Order ' + escapeHtml(order.id) + '</strong><br>' +
+      'Status: <strong>' + escapeHtml(order.status) + '</strong><br>' +
+      escapeHtml(order.deliveryEst) + '<br>' +
+      'Items: ' + items + '<br>' +
+      'Total: ' + formatPrice(order.total) + (where ? '<br>Delivering to: ' + where : ''),
+    quickActions: ['Open My Orders', 'Talk to a Person']
+  };
 }
 
 function getBotResponse(userMsg) {
-  var msg = userMsg.toLowerCase();
+  var msg = userMsg.toLowerCase().trim();
   function has(words) { return words.some(function(w) { return msg.includes(w); }); }
 
-  if (has(['hello','hi ','hey','start'])) {
-    return { text: "Hi there! I'm <strong>Astra</strong>, your Fitline Assistant. I can help you explore our 16+ products across Men's, Women's, Footwear, Bags, and Jewelry. What can I do for you?",
-      quickActions: ['Browse Categories','Check Prices','Delivery Info','Payment Methods'] };
+  // 1. An order reference such as FIT-928410
+  var refMatch = msg.match(/fit[-\s]?(\d{6})/);
+  if (refMatch) return chatOrderResponse('FIT-' + refMatch[1]);
+
+  // 2. Greeting
+  if (/^(hello|hi|hey|hallo|jambo|habari)\b/.test(msg)) {
+    var cats = chatCatalogCategories();
+    return { text: "Hi there! I'm <strong>Astra</strong>, your Fitline Assistant. I can help you explore our " + PRODUCT_COUNT + " products across " + cats.length + " categories, check an order, or connect you to a real person. What can I do for you?",
+      quickActions: CHAT_MAIN_ACTIONS };
   }
-  if (has(['sneaker','shoe','footwear','oxford','heels','pumps','kicks'])) {
-    return { text: 'Our top Footwear picks:<br><ul style="margin:8px 0;padding-left:16px">' +
-      '<li><strong>Leather Urban Sneakers:</strong> KSh 4,500 <span style="text-decoration:line-through;color:#888">KSh 6,200</span></li>' +
-      '<li><strong>Italian Leather Oxfords:</strong> KSh 7,800 <span style="text-decoration:line-through;color:#888">KSh 10,000</span></li>' +
-      '<li><strong>Ankle-Strap Pumps:</strong> KSh 4,200 <span style="text-decoration:line-through;color:#888">KSh 5,500</span></li></ul>',
-      quickActions: ['Delivery Info','Payment Methods','Browse Categories'] };
+
+  // 3. Wants a real person
+  if (has(['person', 'human', 'agent', 'whatsapp', 'representative', 'speak to', 'talk to', 'customer care', 'customer service', 'complain'])) {
+    return chatPersonResponse();
   }
-  if (has(['suit','blazer','dress','gown','jeans','tshirt','hoodie','men','women','clothing'])) {
-    return { text: 'Top Fashion Collections:<br><br><strong>Men:</strong> Executive Suit (KSh 8,200), Slim Blazer (KSh 5,400), Premium T-Shirt (KSh 1,500)<br><br><strong>Women:</strong> Floral Summer Dress (KSh 3,800), Velvet Gown (KSh 9,500), Skinny Jeans (KSh 2,900)',
-      quickActions: ['Browse Categories','Check Prices'] };
+
+  // 4. Order tracking without a reference
+  if (has(['track', 'where is my', 'order status', 'my order', 'order ref', 'parcel'])) {
+    return { text: 'I can check an order for you. Type your order reference (it looks like <strong>FIT-928410</strong>), or open your full orders list.',
+      quickActions: ['Open My Orders', 'Talk to a Person'] };
   }
-  if (has(['watch','jewelry','necklace','pendant','bag','tote','backpack','sunglasses','accessories'])) {
-    return { text: 'Accessories & Luxury Jewelry:<br><br>• <strong>Gold Chronograph Watch:</strong> KSh 8,900 (-25%)<br>• <strong>18K Gold Plated Pendant:</strong> KSh 3,100 (-31%)<br>• <strong>Luxury Leather Tote:</strong> KSh 12,000 (-27%)<br>• <strong>UV400 Polarized Sunglasses:</strong> KSh 2,200 (-31%)',
-      quickActions: ['Delivery Info','Payment Methods'] };
+
+  // 5. Category overview
+  if (has(['categories', 'category', 'browse', 'departments'])) {
+    var catList = chatCatalogCategories();
+    var html = 'Explore our ' + catList.length + ' departments:<br><ul style="margin:8px 0;padding-left:16px">' +
+      catList.map(function(c) {
+        var info = CHAT_CATEGORY_INFO[c.slug] || { emoji: '🛍️' };
+        var names = getShopProducts().filter(function(p) { return p.categorySlug === c.slug; })
+          .map(function(p) { return escapeHtml(p.name); }).join(', ');
+        return '<li>' + info.emoji + ' <strong>' + escapeHtml(c.name) + ':</strong> ' + names + '</li>';
+      }).join('') + '</ul>';
+    return { text: html, quickActions: ['Check Prices', 'Delivery Info'] };
   }
-  if (has(['price','prices','how much','cost','deals','cheap'])) {
-    return { text: 'Prices start from <strong>KSh 1,500</strong> for T-Shirts up to <strong>KSh 12,000</strong> for Luxury Leather Totes. All products feature instant discounts up to 35% OFF!',
-      quickActions: ['Browse Categories','Delivery Info'] };
+
+  // 6. A specific category, e.g. "sneakers" or "women's dresses"
+  var slugs = Object.keys(CHAT_CATEGORY_INFO);
+  for (var i = 0; i < slugs.length; i++) {
+    var slug = slugs[i];
+    if (!CHAT_CATEGORY_INFO[slug].pattern.test(msg)) continue;
+    var inCat = getShopProducts().filter(function(p) { return p.categorySlug === slug; });
+    if (!inCat.length) continue;
+    return { text: '<strong>' + escapeHtml(inCat[0].category) + '</strong><ul style="margin:8px 0;padding-left:16px">' +
+      inCat.map(chatProductLine).join('') + '</ul>',
+      quickActions: ['Browse Categories', 'Delivery Info', 'Payment Methods'] };
   }
-  if (has(['delivery','shipping','deliver','how long','counties'])) {
+
+  // 7. Prices
+  if (has(['price', 'prices', 'how much', 'cost', 'deals', 'cheap'])) {
+    var sorted = getShopProducts().sort(function(a, b) { return a.price - b.price; });
+    var low = sorted[0], high = sorted[sorted.length - 1];
+    var maxOff = chatMaxDiscount();
+    return { text: 'Prices start from <strong>' + formatPrice(low.price) + '</strong> (' + escapeHtml(low.name) + ') up to <strong>' + formatPrice(high.price) + '</strong> (' + escapeHtml(high.name) + ').' +
+      (maxOff ? ' Selected items are discounted by up to <strong>' + maxOff + '%</strong>.' : '') +
+      ' Ask me about any category, like sneakers or dresses, to see its prices.',
+      quickActions: ['Browse Categories', 'Delivery Info'] };
+  }
+
+  // 8. Delivery
+  if (has(['delivery', 'shipping', 'deliver', 'how long', 'counties'])) {
     return { text: 'We deliver to all <strong>47 Kenyan Counties</strong>:<br><br>🚚 <strong>Standard Delivery:</strong> KSh 300 (2–3 days)<br>⚡ <strong>Express Delivery:</strong> KSh 600 (Next day)<br>🏪 <strong>Store Pickup:</strong> FREE (Ready in 2 hours)',
-      quickActions: ['Payment Methods','Contact Us'] };
+      quickActions: ['Payment Methods', 'Track My Order'] };
   }
-  if (has(['payment','pay','mpesa','airtel','card','cash'])) {
+
+  // 9. Payment
+  if (has(['payment', 'pay', 'mpesa', 'm-pesa', 'airtel', 'card', 'cash'])) {
     return { text: '5 Secure Payment Methods:<br><br>1. <strong>Pay on Delivery</strong> (Cash)<br>2. <strong>M-Pesa</strong> (STK Push)<br>3. <strong>Airtel Money</strong><br>4. <strong>Credit Card</strong> (Visa/Mastercard)<br>5. <strong>Debit Card</strong>',
-      quickActions: ['Delivery Info','Contact Us'] };
+      quickActions: ['Delivery Info', 'Talk to a Person'] };
   }
-  if (has(['contact','phone','email','support'])) {
-    return { text: 'Reach out to Fitline:<br><br>📞 <strong>Phone:</strong> +254 700 000 000<br>✉️ <strong>Email:</strong> support@fitline.co.ke<br>📸 <strong>Instagram &amp; TikTok:</strong> @fitline.ke',
-      quickActions: ['Delivery Info','Browse Categories'] };
+
+  // 10. Contact details
+  if (has(['contact', 'phone', 'email', 'support', 'call'])) {
+    var person = chatPersonResponse();
+    return { text: 'Reach out to Fitline:<br><br>📞 <strong>Phone / WhatsApp:</strong> ' + formatSupportPhone() + '<br>✉️ <strong>Email:</strong> ' + SUPPORT_EMAIL + '<br>📸 <strong>Instagram &amp; TikTok:</strong> @fitline.ke<br><br>' +
+      '<a class="chat-wa-btn" href="' + supportWhatsAppLink('Hi Fitline, I need some help.') + '" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>',
+      quickActions: ['Delivery Info', 'Browse Categories'] };
   }
-  return { text: "I can help with product specs, prices, sizes, and Kenya delivery. Pick an option below:",
-    quickActions: ['Browse Categories','Check Prices','Delivery Info','Payment Methods'] };
+
+  return { text: 'I can help with products, prices, delivery, payments and order tracking. For anything else I can connect you to a real person.',
+    quickActions: CHAT_MAIN_ACTIONS };
 }
 
 if (chatbotSend) chatbotSend.addEventListener('click', handleChatInput);
@@ -2196,7 +2233,7 @@ document.querySelectorAll('.newsletter-form').forEach(function(form) {
     var btn = this.querySelector('button');
     emailInput.value = '';
     if (btn) { btn.innerHTML = '<i class="fas fa-check"></i> Subscribed!'; btn.disabled = true; }
-    showToast('Subscribed! Welcome to the KiliStyle family!');
+    showToast('Subscribed! Welcome to the Fitline family!');
     setTimeout(function() { if (btn) { btn.innerHTML = 'Subscribe'; btn.disabled = false; } }, 4000);
   });
 });
@@ -2212,7 +2249,7 @@ function loadProductDetailFromURL() {
   if (!pid) return;
   var product = getProductById(pid);
   if (!product) return;
-  document.title = product.name + ' — KiliStyle';
+  document.title = product.name + ' — Fitline';
   var imgEl = detail.querySelector('.product-detail-img img');
   if (imgEl) { imgEl.src = product.imageLarge; imgEl.alt = product.name; }
   var catEl = detail.querySelector('.product-category');
@@ -2363,7 +2400,9 @@ document.addEventListener('DOMContentLoaded', function() {
   renderWishlistDrawer();
   loadSavedPersona();
   updateNotifBadge();
-  initFlashSaleTimer();
   initOutfitBuilder();
   loadProductDetailFromURL();
+  document.querySelectorAll('[data-max-discount]').forEach(function(el) { el.textContent = MAX_DISCOUNT; });
+  document.querySelectorAll('[data-product-count]').forEach(function(el) { el.textContent = PRODUCT_COUNT; });
+  document.querySelectorAll('[data-support-phone]').forEach(function(el) { el.textContent = formatSupportPhone(); });
 });

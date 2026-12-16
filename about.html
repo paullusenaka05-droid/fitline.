@@ -6,7 +6,7 @@
   <title>About Us — Fitline | Kenya's Premier Fashion Store</title>
   <meta name="description" content="Learn about Fitline — Kenya's premier fashion store bringing top luxury and trending styles to your doorstep. Discover our story and curated collections.">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -164,7 +164,7 @@
       <div class="footer-col">
         <h5>Contact Us</h5>
         <ul class="footer-contact-list">
-          <li><i class="fas fa-phone"></i> +254 700 000 000</li>
+          <li><i class="fas fa-phone"></i> <span data-support-phone>+254 700 000 000</span></li>
           <li><i class="fas fa-envelope"></i> support@fitline.co.ke</li>
           <li><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</li>
           <li><i class="fas fa-clock"></i> Mon–Sat: 9AM – 6PM EAT</li>
@@ -181,7 +181,7 @@
     </div>
     <div class="footer-bottom">
       <p>&copy; 2025 Fitline. All rights reserved.</p>
-      <p class="footer-made">Made with <i class="fas fa-heart" style="color:#e74c3c;margin:0 3px"></i> in Nairobi, Kenya</p>
+      <p class="footer-made">Made with <i class="fas fa-heart" style="color:var(--gold);margin:0 3px"></i> in Nairobi, Kenya</p>
     </div>
   </footer>
 
@@ -198,7 +198,7 @@
         <button class="orders-tab-btn" data-tab="all">All Orders</button>
       </div>
       <div class="orders-search-bar">
-        <input type="text" id="orders-search-input" placeholder="Search order ref e.g. PARAM-928410">
+        <input type="text" id="orders-search-input" placeholder="Search order ref e.g. FIT-928410">
         <button id="orders-search-btn"><i class="fas fa-search"></i> Track</button>
       </div>
     </div>
@@ -412,7 +412,6 @@
   <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toast-message">Done!</span></div>
 
   <!-- ======================== SOCIAL PROOF ======================== -->
-  <div id="social-proof"></div>
 
   <!-- ======================== CHATBOT — ASTRA ======================== -->
   <button class="chatbot-toggle" id="chatbot-toggle" aria-label="Chat with Astra">
